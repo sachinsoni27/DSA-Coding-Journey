@@ -13,6 +13,16 @@ if "%commit_msg%"=="" set commit_msg=Update DSA Coding Journey
 
 git commit -m "%commit_msg%"
 
+REM Pull latest remote changes before pushing (prevents rejection errors)
+git pull origin main --rebase
+if %errorlevel% neq 0 (
+    echo.
+    echo ERROR: Pull/rebase failed. Please resolve conflicts manually.
+    echo.
+    pause
+    exit /b 1
+)
+
 REM Push to the repository
 git push origin main
 
